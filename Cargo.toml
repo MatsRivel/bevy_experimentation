@@ -1,0 +1,37 @@
+[package]
+name = "islands_game"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+members = [
+    ".",
+    "crates/isometric_camera",
+    "crates/bevy_loose_items",
+    "crates/islands_sim",
+    "crates/islands_spacetime",
+    "crates/prototype_meshes", "crates/creature_genetics",
+]
+default-members = ["."]
+resolver = "3"
+
+[workspace.dependencies]
+glam = "0.33.1"
+log = "0.4.33"
+spacetimedb = "2.6.0"
+
+[dependencies]
+bevy = "0.19.0"
+bevy_egui = "0.40.0"
+bevy_loose_items = { path = "crates/bevy_loose_items" }
+isometric_camera = { path = "crates/isometric_camera" }
+islands_sim = { path = "crates/islands_sim" }
+prototype_meshes = { path = "crates/prototype_meshes" }
+creature_genetics = { path = "crates/creature_genetics" }
+
+[profile.dev]
+opt-level = 1
+debug = true
+
+[profile.dev.package."*"]
+opt-level = 3
