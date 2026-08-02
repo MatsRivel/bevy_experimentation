@@ -1,12 +1,7 @@
+#![allow(clippy::type_complexity, clippy::too_many_arguments)]
+
 mod app;
-mod camera;
-mod creature;
-mod geometry;
-mod items;
-mod online;
-mod player;
-mod vegetation;
-mod world;
+mod creature_creator;
 
 fn main() {
     app::run();
